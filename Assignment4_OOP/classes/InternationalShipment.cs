@@ -79,6 +79,11 @@ namespace Assignment3_OOP
             return $"Shipment {TrackingCode} is Ready.";
         }
 
+        public override decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.12m;
+        }
+
         public override void PrintShipment()
         {
             Console.WriteLine("Shipment Information");

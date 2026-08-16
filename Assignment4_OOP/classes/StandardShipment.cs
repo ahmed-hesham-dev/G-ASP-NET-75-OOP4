@@ -17,6 +17,11 @@ namespace Assignment4_OOP
         }
 
 
+        public override decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.05m;
+        }
+
         public override void PrintShipment()
         {
             Console.WriteLine("Shipment Information");

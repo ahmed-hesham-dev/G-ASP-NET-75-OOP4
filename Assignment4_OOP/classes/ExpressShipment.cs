@@ -46,6 +46,12 @@ namespace Assignment4_OOP
             return $"Shipment {TrackingCode} is Out for Delivery.";
         }
 
+
+        public override decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.08m;
+        }
+
         public override void PrintShipment()
         {
             Console.WriteLine("Shipment Information");
