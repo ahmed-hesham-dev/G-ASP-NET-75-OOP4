@@ -2,12 +2,15 @@
 
 namespace Assignment4_OOP
 {
-    public abstract class Shipment
+    public abstract class Shipment : ITrackable
     {
         private string trackingCode;
         private string description;
         private double weight;
         private decimal deliveryFee;
+
+
+        public abstract string GetTrackingStatus();
 
 
 

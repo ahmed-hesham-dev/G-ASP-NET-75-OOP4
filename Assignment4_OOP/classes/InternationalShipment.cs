@@ -74,6 +74,11 @@ namespace Assignment3_OOP
            
         }
 
+        public override string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Ready.";
+        }
+
         public override void PrintShipment()
         {
             Console.WriteLine("Shipment Information");

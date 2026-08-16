@@ -41,6 +41,10 @@ namespace Assignment4_OOP
             }
 
         }
+        public override string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Out for Delivery.";
+        }
 
         public override void PrintShipment()
         {

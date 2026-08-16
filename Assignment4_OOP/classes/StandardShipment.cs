@@ -10,6 +10,13 @@ namespace Assignment4_OOP
             base(trackingCode, description, weight, deliveryFee, destination)
         { }
 
+
+        public override string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} has been Delivered.";
+        }
+
+
         public override void PrintShipment()
         {
             Console.WriteLine("Shipment Information");
