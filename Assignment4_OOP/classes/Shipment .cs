@@ -2,7 +2,7 @@
 
 namespace Assignment4_OOP
 {
-    public class Shipment
+    public abstract class Shipment
     {
         private string trackingCode;
         private string description;
@@ -52,13 +52,8 @@ namespace Assignment4_OOP
             }
         }
 
-        public virtual decimal EstimatedCost
-        {
-            get
-            {
-                return DeliveryFee + (decimal)(Weight * 5);
-            }
-        }
+        public abstract decimal EstimatedCost {  get; }
+       
         #endregion
         #region Constructor 1&2
         // Constructor 1
@@ -128,17 +123,8 @@ namespace Assignment4_OOP
         }
         #endregion
         // Print Shipment Information
-        
-        public virtual void PrintShipment()
-        {
-            Console.WriteLine("Shipment Information");
-            Console.WriteLine("-------------------------");
-            Console.WriteLine($"Tracking Code : {TrackingCode}");
-            Console.WriteLine($"Description   : {Description}");
-            Console.WriteLine($"Weight        : {Weight}");
-            Console.WriteLine($"Delivery Fee  : {DeliveryFee}");
-            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
-            Console.WriteLine($"Destination   : {Destination.GetFullAddress()}");
-        }
+
+        public abstract void PrintShipment(); 
+      
     }
 }
