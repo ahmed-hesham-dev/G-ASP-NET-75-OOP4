@@ -2,9 +2,5 @@
 
 public interface ITrackable
 {
-	public ITrackable()
-	{
-
-		string GetTrackingStatus();
-    }
+    string GetTrackingStatus();
 }

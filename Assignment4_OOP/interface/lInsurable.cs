@@ -1,9 +1,6 @@
 ﻿using System;
 
-public interface lInsurable
+public interface IInsurable
 {
-	public lInsurable()
-	{
-        decimal CalculateInsurance();
-    }
+    decimal CalculateInsurance();
 }

@@ -1,24 +1,25 @@
 ﻿using System;
 
-public class DeliveryReport
+namespace Assignment3_OOP.classes
 {
-	public DeliveryReport()
-	{
+    public class DeliveryReport
+    {
+        public DeliveryReport()
+        {
+        }
 
-		public string PrintShipment(ITrackable shipment)
-	      {
-		Console.WriteLine($"TrackingStatus > {shipment.GetTrackingStatus()}"
-	
-	       }
+        public void PrintShipment(ITrackable shipment)
+        {
+            Console.WriteLine(
+                $"TrackingStatus > {shipment.GetTrackingStatus()}"
+            );
+        }
 
-
-
-		public string PrintInsurance(IInsurable shipment)
-	      {
-		Console.WriteLine($"CalculateInsurance > {shipment.CalculateInsurance()}"
-	
-	      }
-
-
+        public void PrintInsurance(IInsurable shipment)
+        {
+            Console.WriteLine(
+                $"CalculateInsurance > {shipment.CalculateInsurance()}"
+            );
+        }
     }
 }
