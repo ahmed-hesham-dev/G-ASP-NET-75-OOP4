@@ -2,13 +2,35 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Assignment3_OOP
+namespace Assignment4_OOP
 {
     public class StandardShipment : Shipment
     {
         public StandardShipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination) :
             base(trackingCode, description, weight, deliveryFee, destination)
         { }
+
+
+        public override string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} is Ready.";
+        }
+
+
+        public override decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.05m;
+        }
+
+
+        public override decimal EstimatedCost
+        {
+            get
+            {
+                return DeliveryFee + ((decimal)Weight * 9);
+            }
+        }
+
 
         public override void PrintShipment()
         {
@@ -20,7 +42,5 @@ namespace Assignment3_OOP
             Console.WriteLine($"Delivery Fee  : {DeliveryFee}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");
         }
-
-
     }
 }

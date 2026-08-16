@@ -2,16 +2,15 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Assignment3_OOP
+namespace Assignment4_OOP
 {
     public class InternationalShipment : Shipment
     {
-
-
         private String destinationCountry;
         private decimal customsFee;
 
-        public InternationalShipment(string trackingCode,
+        public InternationalShipment(
+            string trackingCode,
             string description,
             double weight,
             decimal deliveryFee,
@@ -42,7 +41,7 @@ namespace Assignment3_OOP
         }
 
 
-        public  decimal CustomsFee
+        public decimal CustomsFee
         {
             get
             {
@@ -67,24 +66,35 @@ namespace Assignment3_OOP
         }
 
 
-
         public virtual void GenerateCustomsReport()
         {
             Console.WriteLine("GenerateCustomsReport");
-           
         }
+
+
+        public override string GetTrackingStatus()
+        {
+            return $"Shipment {TrackingCode} has been Delivered.";
+        }
+
+
+        public override decimal CalculateInsurance()
+        {
+            return EstimatedCost * 0.12m;
+        }
+
 
         public override void PrintShipment()
         {
             Console.WriteLine("Shipment Information");
             Console.WriteLine("-------------------------");
-            Console.WriteLine($"Tracking Code : {TrackingCode}");
-            Console.WriteLine($"Description   : {Description}");
-            Console.WriteLine($"Weight        : {Weight}");
-            Console.WriteLine($"Customs Fee   : {CustomsFee}");
-            Console.WriteLine($"Delivery Fee  : {DeliveryFee}");
-            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
-            Console.WriteLine($"Destination  Country  : {Destination.GetFullAddress()}");
+            Console.WriteLine($"Tracking Code       : {TrackingCode}");
+            Console.WriteLine($"Description         : {Description}");
+            Console.WriteLine($"Weight              : {Weight}");
+            Console.WriteLine($"Customs Fee         : {CustomsFee}");
+            Console.WriteLine($"Delivery Fee        : {DeliveryFee}");
+            Console.WriteLine($"Estimated Cost      : {EstimatedCost}");
+            Console.WriteLine($"Destination Country : {DestinationCountry}");
         }
     }
 }
