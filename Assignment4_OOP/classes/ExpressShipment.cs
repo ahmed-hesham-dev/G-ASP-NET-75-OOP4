@@ -1,6 +1,6 @@
 ﻿using System;
 
-namespace Assignment3_OOP
+namespace Assignment4_OOP
 {
     internal class ExpressShipment : Shipment
     {
