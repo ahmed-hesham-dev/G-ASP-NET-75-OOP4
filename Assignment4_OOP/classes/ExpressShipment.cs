@@ -1,68 +1,100 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.Text;
 
 namespace Assignment4_OOP
 {
-    internal class ExpressShipment : Shipment
+    public class InternationalShipment : Shipment
     {
+        private String destinationCountry;
+        private decimal customsFee;
 
+        public InternationalShipment(
+            string trackingCode,
+            string description,
+            double weight,
+            decimal deliveryFee,
+            DeliveryAddress destination,
+            string destinationCountry,
+            decimal customsFee) :
 
-        private decimal extraFee;
-        public ExpressShipment(string trackingCode, string description, double weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee) :
             base(trackingCode, description, weight, deliveryFee, destination)
         {
-            ExtraFee = extraFee;
+            DestinationCountry = destinationCountry;
+            CustomsFee = customsFee;
         }
 
 
-
-        public decimal ExtraFee
+        public string DestinationCountry
         {
             get
             {
-                return extraFee;
+                return destinationCountry;
             }
+            set
+            {
+                if (!string.IsNullOrWhiteSpace(value))
+                {
+                    destinationCountry = value;
+                }
+            }
+        }
 
+
+        public decimal CustomsFee
+        {
+            get
+            {
+                return customsFee;
+            }
             set
             {
                 if (value >= 0)
                 {
-
-                    extraFee = value;
-
+                    customsFee = value;
                 }
             }
         }
+
 
         public override decimal EstimatedCost
         {
             get
             {
-                return DeliveryFee + (decimal)(Weight * 5) + ExtraFee;
+                return DeliveryFee + (decimal)(Weight * 5) + CustomsFee;
             }
-
         }
+
+
+        public virtual void GenerateCustomsReport()
+        {
+            Console.WriteLine("GenerateCustomsReport");
+        }
+
+
         public override string GetTrackingStatus()
         {
-            return $"Shipment {TrackingCode} is Out for Delivery.";
+            return $"Shipment {TrackingCode} has been Delivered.";
         }
 
 
         public override decimal CalculateInsurance()
         {
-            return EstimatedCost * 0.08m;
+            return EstimatedCost * 0.12m;
         }
+
 
         public override void PrintShipment()
         {
             Console.WriteLine("Shipment Information");
             Console.WriteLine("-------------------------");
-            Console.WriteLine($"Tracking Code : {TrackingCode}");
-            Console.WriteLine($"Description   : {Description}");
-            Console.WriteLine($"Weight        : {Weight}");
-            Console.WriteLine($"Extra Fee     : {ExtraFee}");
-            Console.WriteLine($"Delivery Fee  : {DeliveryFee}");
-            Console.WriteLine($"Estimated Cost: {EstimatedCost}");
+            Console.WriteLine($"Tracking Code       : {TrackingCode}");
+            Console.WriteLine($"Description         : {Description}");
+            Console.WriteLine($"Weight              : {Weight}");
+            Console.WriteLine($"Customs Fee         : {CustomsFee}");
+            Console.WriteLine($"Delivery Fee        : {DeliveryFee}");
+            Console.WriteLine($"Estimated Cost      : {EstimatedCost}");
+            Console.WriteLine($"Destination Country : {DestinationCountry}");
         }
-
     }
 }

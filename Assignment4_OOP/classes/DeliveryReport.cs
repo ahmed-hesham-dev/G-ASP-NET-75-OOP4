@@ -1,12 +1,10 @@
 ﻿using System;
 
-namespace Assignment3_OOP.classes
+namespace Assignment4_OOP.classes
 {
     public class DeliveryReport
     {
-        public DeliveryReport()
-        {
-        }
+       
 
         public void PrintShipment(ITrackable shipment)
         {

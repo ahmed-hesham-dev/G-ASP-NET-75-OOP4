@@ -13,7 +13,7 @@ namespace Assignment4_OOP
 
         public override string GetTrackingStatus()
         {
-            return $"Shipment {TrackingCode} has been Delivered.";
+            return $"Shipment {TrackingCode} is Ready.";
         }
 
 
@@ -21,6 +21,16 @@ namespace Assignment4_OOP
         {
             return EstimatedCost * 0.05m;
         }
+
+
+        public override decimal EstimatedCost
+        {
+            get
+            {
+                return DeliveryFee + ((decimal)Weight * 9);
+            }
+        }
+
 
         public override void PrintShipment()
         {
@@ -32,7 +42,5 @@ namespace Assignment4_OOP
             Console.WriteLine($"Delivery Fee  : {DeliveryFee}");
             Console.WriteLine($"Estimated Cost: {EstimatedCost}");
         }
-
-
     }
 }

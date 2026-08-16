@@ -95,5 +95,17 @@ namespace Assignment4_OOP
                 }
             }
         }
+
+        // Print Tracking Statuses
+        public void PrintTrackingStatuses()
+        {
+            foreach (ITrackable shipment in shipments)
+            {
+                if (shipment != null)
+                {
+                    Console.WriteLine(shipment.GetTrackingStatus());
+                }
+            }
+        }
     }
 }
